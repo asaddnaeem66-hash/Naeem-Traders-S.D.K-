@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naeem Traders - Luxury Cosmetics | Qazafi Bazar, Sadiqabad</title>
+    <meta name="description"
+        content="Discover premium beauty products, shampoos, creams, and perfumes at Naeem Traders, Qazafi Bazar. Your destination for luxury cosmetics.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Phosphor Icons (for premium, thin icons) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <!-- Promotion Bar -->
+    <div class="promo-bar">
+        <div class="promo-marquee">
+            <span>Welcome to Naeem Traders – Premium cosmetics in the heart of Sadiqabad. ✦ Free shipping on orders over
+                Rs. 5000 ✦ 100% Authentic Products ✦</span>
+            <span>Welcome to Naeem Traders – Premium cosmetics in the heart of Sadiqabad. ✦ Free shipping on orders over
+                Rs. 5000 ✦ 100% Authentic Products ✦</span>
+        </div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="header-container">
+
+            <!-- Mobile Menu Toggle -->
+            <button class="mobile-menu-btn" aria-label="Toggle Navigation">
+                <i class="ph ph-list"></i>
+            </button>
+
+            <!-- Logo -->
+            <a href="#" class="logo">
+                <span class="logo-text">Naeem Traders</span>
+                <span class="logo-subtitle">Cosmetics & Beauty</span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="desktop-nav">
+                <ul class="nav-list">
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#shampoos" class="nav-link">Shampoos</a></li>
+                    <li><a href="#creams" class="nav-link">Creams</a></li>
+                    <li><a href="#perfumes" class="nav-link">Perfumes</a></li>
+                </ul>
+            </nav>
+
+            <!-- Header Actions -->
+            <div class="header-actions">
+                <div class="search-wrapper">
+                    <button class="action-btn search-toggle" aria-label="Search">
+                        <i class="ph ph-magnifying-glass"></i>
+                    </button>
+                    <!-- Expandable search input -->
+                    <div class="search-box">
+                        <input type="text" placeholder="Search premium beauty..." class="search-input">
+                        <button class="search-submit"><i class="ph ph-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <button class="action-btn cart-btn" aria-label="Shopping Cart">
+                    <i class="ph ph-shopping-bag"></i>
+                    <span class="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Panel -->
+        <div class="mobile-nav-panel">
+            <div class="mobile-nav-header">
+                <h3>Menu</h3>
+                <button class="mobile-close-btn"><i class="ph ph-x"></i></button>
+            </div>
+            <ul class="mobile-nav-list">
+                <li><a href="#home">Home <i class="ph ph-caret-right"></i></a></li>
+                <li><a href="#shampoos">Shampoos <i class="ph ph-caret-right"></i></a></li>
+                <li><a href="#creams">Beauty Creams <i class="ph ph-caret-right"></i></a></li>
+                <li><a href="#perfumes">Perfumes <i class="ph ph-caret-right"></i></a></li>
+            </ul>
+        </div>
+        <!-- Backdrop for mobile menu -->
+        <div class="nav-backdrop"></div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-bg"></div>
+            <div class="hero-content animate-on-scroll">
+                <h1 class="hero-title">Discover True <span>Elegance</span>.</h1>
+                <p class="hero-subtitle">Curated collections of world-class beauty items, right here in Qazafi Bazar.
+                </p>
+                <div class="hero-actions">
+                    <a href="#shampoos" class="btn btn-primary">Shop Collection</a>
+                    <a href="#perfumes" class="btn btn-secondary">Explore Fragrances</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section id="categories" class="categories-section animate-on-scroll">
+            <div class="section-header">
+                <h2>Our Collections</h2>
+                <div class="divider"></div>
+            </div>
+
+            <div class="category-grid">
+                <!-- Shampoo Category -->
+                <a href="#shampoos" class="category-card vip-banner">
+                    <div class="banner-bg" style="background-image: url('images/silk_radiance_shampoo.png');">
+                    </div>
+                    <div class="banner-overlay"></div>
+                    <div class="banner-content">
+                        <h3>Luxury Shampoos</h3>
+                        <p>Revitalize your hair</p>
+                    </div>
+                </a>
+
+                <!-- Creams Category -->
+                <a href="#creams" class="category-card vip-banner">
+                    <div class="banner-bg" style="background-image: url('images/luminous_night_cream.png');">
+                    </div>
+                    <div class="banner-overlay"></div>
+                    <div class="banner-content">
+                        <h3>Beauty Creams</h3>
+                        <p>Radiant skin daily</p>
+                    </div>
+                </a>
+
+                <!-- Perfumes Category -->
+                <a href="#perfumes" class="category-card vip-banner">
+                    <div class="banner-bg" style="background-image: url('images/midnight_rose_perfume.png');">
+                    </div>
+                    <div class="banner-overlay"></div>
+                    <div class="banner-content">
+                        <h3>Fine Perfumes</h3>
+                        <p>Signature scents</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Shampoos Section -->
+        <section id="shampoos" class="products-section animate-on-scroll">
+            <div class="section-header">
+                <h2>Luxury Shampoos</h2>
+                <div class="divider"></div>
+            </div>
+
+            <div class="product-grid">
+                <!-- Shampoo 1 -->
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="images/silk_radiance_shampoo.png" alt="Silk Radiance Shampoo" class="product-image">
+                        <div class="product-overlay">
+                            <button class="add-to-cart-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Shampoos</span>
+                        <h3 class="product-name">Silk Radiance Shampoo</h3>
+                        <p class="product-price">Rs. 1,850</p>
+                    </div>
+                </div>
+
+                <!-- Shampoo 2 -->
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="images/silk_radiance_shampoo.png" alt="Keratin Smooth" class="product-image">
+                        <div class="product-overlay">
+                            <button class="add-to-cart-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Shampoos</span>
+                        <h3 class="product-name">Keratin Smooth Therapy</h3>
+                        <p class="product-price">Rs. 2,100</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Creams Section -->
+        <section id="creams" class="products-section bg-alt animate-on-scroll">
+            <div class="section-header">
+                <h2>Beauty Creams</h2>
+                <div class="divider"></div>
+            </div>
+
+            <div class="product-grid">
+                <!-- Cream 1 -->
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="images/ultima_gold.jpg"
+                            alt="Ultima Gold Beauty Cream" class="product-image">
+                        <div class="product-overlay">
+                            <button class="add-to-cart-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Beauty Creams</span>
+                        <h3 class="product-name">Ultima Gold Beauty Cream</h3>
+                        <p class="product-price">Rs. 300</p>
+                    </div>
+                </div>
+
+                <!-- Cream 2 -->
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="images/hamme_naturals.jpg"
+                            alt="Hamme Naturals Beauty Cream" class="product-image">
+                        <div class="product-overlay">
+                            <button class="add-to-cart-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Beauty Creams</span>
+                        <h3 class="product-name">Hamme Naturals Beauty Cream</h3>
+                        <p class="product-price">Rs. 300</p>
+                    </div>
+                </div>
+
+                <!-- Cream 3 -->
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="images/golden_pearl.jpg"
+                            alt="Golden Pearl Beauty Cream" class="product-image">
+                        <div class="product-overlay">
+                            <button class="add-to-cart-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Beauty Creams</span>
+                        <h3 class="product-name">Golden Pearl Beauty Cream</h3>
+                        <p class="product-price">Rs. 300</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Perfumes Section -->
+        <section id="perfumes" class="products-section animate-on-scroll">
+            <div class="section-header">
+                <h2>Fine Perfumes</h2>
+                <div class="divider"></div>
+            </div>
+
+            <div class="product-grid">
+                <!-- Perfume 1 -->
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="images/midnight_rose_perfume.png" alt="Midnight Rose" class="product-image">
+                        <div class="product-overlay">
+                            <button class="add-to-cart-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Perfumes</span>
+                        <h3 class="product-name">Midnight Rose Eau de Parfum</h3>
+                        <p class="product-price">Rs. 5,500</p>
+                    </div>
+                </div>
+
+                <!-- Perfume 2 -->
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="images/midnight_rose_perfume.png" alt="Oud Supreme" class="product-image">
+                        <div class="product-overlay">
+                            <button class="add-to-cart-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Perfumes</span>
+                        <h3 class="product-name">Oud Supreme Intense</h3>
+                        <p class="product-price">Rs. 8,200</p>
+                    </div>
+                </div>
+
+                <!-- Perfume 3 -->
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="images/midnight_rose_perfume.png" alt="Crystal Aqua Bloom" class="product-image">
+                        <div class="product-overlay">
+                            <button class="add-to-cart-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Perfumes</span>
+                        <h3 class="product-name">Crystal Aqua Bloom</h3>
+                        <p class="product-price">Rs. 4,800</p>
+                    </div>
+                </div>
+
+                <!-- Perfume 4 -->
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="images/midnight_rose_perfume.png" alt="Vanilla Musk Romance" class="product-image">
+                        <div class="product-overlay">
+                            <button class="add-to-cart-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Perfumes</span>
+                        <h3 class="product-name">Vanilla Musk Romance</h3>
+                        <p class="product-price">Rs. 3,900</p>
+                    </div>
+                </div>
+
+                <!-- Perfume 5 -->
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="images/midnight_rose_perfume.png" alt="Golden Amber Essence" class="product-image">
+                        <div class="product-overlay">
+                            <button class="add-to-cart-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Perfumes</span>
+                        <h3 class="product-name">Golden Amber Essence</h3>
+                        <p class="product-price">Rs. 6,100</p>
+                    </div>
+                </div>
+
+                <!-- Perfume 6 -->
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="images/midnight_rose_perfume.png" alt="Emerald Wood & Spice" class="product-image">
+                        <div class="product-overlay">
+                            <button class="add-to-cart-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Perfumes</span>
+                        <h3 class="product-name">Emerald Wood & Spice</h3>
+                        <p class="product-price">Rs. 5,200</p>
+                    </div>
+                </div>
+
+                <!-- Perfume 7 -->
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="images/midnight_rose_perfume.png" alt="Velvet Orchid Mist" class="product-image">
+                        <div class="product-overlay">
+                            <button class="add-to-cart-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Perfumes</span>
+                        <h3 class="product-name">Velvet Orchid Mist</h3>
+                        <p class="product-price">Rs. 4,100</p>
+                    </div>
+                </div>
+
+                <!-- Perfume 8 -->
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="images/midnight_rose_perfume.png" alt="Royal Jasmine Bloom" class="product-image">
+                        <div class="product-overlay">
+                            <button class="add-to-cart-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Perfumes</span>
+                        <h3 class="product-name">Royal Jasmine Bloom</h3>
+                        <p class="product-price">Rs. 4,500</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="#" class="logo footer-logo">
+                    <span class="logo-text">Naeem Traders</span>
+                </a>
+                <p>Establishing beauty and luxury in the heart of Sadiqabad.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="ph ph-facebook-logo"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+                    <a href="#" aria-label="WhatsApp"><i class="ph ph-whatsapp-logo"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h4>Shop</h4>
+                <ul>
+                    <li><a href="#">Shampoos</a></li>
+                    <li><a href="#">Beauty Creams</a></li>
+                    <li><a href="#">Perfumes</a></li>
+                    <li><a href="#">New Arrivals</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-contact">
+                <h4>Visit Us</h4>
+                <p><i class="ph ph-map-pin"></i> Qazafi Bazar, Sadiqabad</p>
+                <p><i class="ph ph-phone"></i> +92 300 1234567</p>
+                <p><i class="ph ph-envelope"></i> info@naeemtraders.pk</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Naeem Traders. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

@@ -92,36 +92,129 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // === Simple Add to Cart Interaction ===
-    const addToCartBtns = document.querySelectorAll('.add-to-cart-btn');
+    // === Cart Logic ===
+    const cartBtn = document.querySelector('.cart-btn');
+    const cartSidebar = document.querySelector('.cart-sidebar');
+    const cartCloseBtn = document.querySelector('.cart-close-btn');
+    const cartBackdrop = document.querySelector('.cart-backdrop');
+    const cartItemsContainer = document.querySelector('.cart-items');
     const cartCountEl = document.querySelector('.cart-count');
-    let cartCount = 0;
+    const totalAmountEl = document.querySelector('.total-amount');
+    const addToCartBtns = document.querySelectorAll('.add-to-cart-btn');
+    const checkoutBtn = document.querySelector('.checkout-btn');
+
+    let cart = JSON.parse(localStorage.getItem('naeem_traders_cart')) || [];
+
+    function updateCartUI() {
+        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        if (cartCountEl) cartCountEl.textContent = totalItems;
+
+        if (cartItemsContainer) {
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<div class="empty-cart-msg">Your cart is empty</div>';
+            } else {
+                cartItemsContainer.innerHTML = cart.map((item, index) => `
+                    <div class="cart-item">
+                        <div class="cart-item-details">
+                            <h4 class="cart-item-name">${item.name}</h4>
+                            <p class="cart-item-price">Rs. ${item.price} x ${item.quantity}</p>
+                        </div>
+                        <div class="cart-item-actions">
+                            <div class="quantity-controls">
+                                <button class="quantity-btn" onclick="updateQuantity(${index}, -1)"><i class="ph ph-minus"></i></button>
+                                <span class="item-quantity">${item.quantity}</span>
+                                <button class="quantity-btn" onclick="updateQuantity(${index}, 1)"><i class="ph ph-plus"></i></button>
+                            </div>
+                            <button class="remove-item-btn" onclick="removeItem(${index})"><i class="ph ph-trash"></i></button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        if (totalAmountEl) totalAmountEl.textContent = `Rs. ${total.toLocaleString()}`;
+
+        localStorage.setItem('naeem_traders_cart', JSON.stringify(cart));
+    }
+
+    window.updateQuantity = function (index, change) {
+        cart[index].quantity += change;
+        if (cart[index].quantity <= 0) cart.splice(index, 1);
+        updateCartUI();
+    };
+
+    window.removeItem = function (index) {
+        cart.splice(index, 1);
+        updateCartUI();
+    };
+
+    function openCart() {
+        cartSidebar.classList.add('open');
+        cartBackdrop.classList.add('visible');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeCart() {
+        cartSidebar.classList.remove('open');
+        cartBackdrop.classList.remove('visible');
+        document.body.style.overflow = '';
+    }
+
+    if (cartBtn) cartBtn.addEventListener('click', openCart);
+    if (cartCloseBtn) cartCloseBtn.addEventListener('click', closeCart);
+    if (cartBackdrop) cartBackdrop.addEventListener('click', closeCart);
 
     addToCartBtns.forEach(btn => {
         btn.addEventListener('click', function () {
-            cartCount++;
-            if (cartCountEl) {
-                cartCountEl.textContent = cartCount;
-                // Add a little pop animation
-                cartCountEl.style.transform = 'scale(1.3)';
-                setTimeout(() => {
-                    cartCountEl.style.transform = 'scale(1)';
-                }, 200);
+            const name = this.getAttribute('data-name');
+            const price = parseInt(this.getAttribute('data-price'));
+
+            if (!name || isNaN(price)) return;
+
+            const existingItem = cart.find(item => item.name === name);
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ name, price, quantity: 1 });
             }
 
-            // Just visual feedback for the button
+            updateCartUI();
+
+            if (cartCountEl) {
+                cartCountEl.style.transform = 'scale(1.3)';
+                setTimeout(() => cartCountEl.style.transform = 'scale(1)', 200);
+            }
+
             const originalText = this.textContent;
             this.textContent = 'Added!';
             this.style.backgroundColor = 'var(--color-primary)';
-            this.style.color = 'var(--color-bg-white)';
-
             setTimeout(() => {
                 this.textContent = originalText;
                 this.style.backgroundColor = '';
-                this.style.color = '';
             }, 1000);
+
+            openCart();
         });
     });
+
+    if (checkoutBtn) {
+        checkoutBtn.addEventListener('click', () => {
+            if (cart.length === 0) return;
+
+            let message = "Assalam-o-Alaikum Naeem Traders, I want to order:\n\n";
+            cart.forEach(item => {
+                message += `- ${item.name} (x${item.quantity}): Rs. ${item.price * item.quantity}\n`;
+            });
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            message += `\n*Total: Rs. ${total.toLocaleString()}*`;
+
+            const whatsappUrl = `https://wa.me/923337631163?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        });
+    }
+
+    updateCartUI();
 
     // === Scroll Animations ===
     const observerOptions = {
